@@ -59,7 +59,7 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
     public Optional<Proprietario> findByMail(String email) {
         String query = "SELECT p FROM Proprietario p WHERE p.email = :email";
         return find(query, Map.of(
-                "mail", email
+                "email", email
         )).singleResultOptional();
     }
 
