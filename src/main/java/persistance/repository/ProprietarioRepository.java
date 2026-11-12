@@ -26,10 +26,6 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
         )).list();
     }
 
-    public Boolean existByNome(String nome) {return this.findByNome(nome)!=null;}
-
-    public Boolean existByCognome(String cognome) {return this.findByCognome(cognome)!=null;}
-
     //quando non sono sicuro che ci sia
     public Optional<Proprietario> findByCodiceFiscale(String codiceFiscale) {
         String query = "SELECT p FROM Proprietario p WHERE p.codiceFiscale = :codiceFiscale";
@@ -60,4 +56,16 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
         )).singleResult();
     }
 
+    public Optional<Proprietario> findByMail(String email) {
+        String query = "SELECT p FROM Proprietario p WHERE p.email = :email";
+        return find(query, Map.of(
+                "mail", email
+        )).singleResultOptional();
+    }
+
+
+
+    public boolean existByCodiceFiscale(String codiceFiscale) {return this.findByCodiceFiscale(codiceFiscale).isPresent();}
+    public boolean existByNumeroCellulare(String telefono) {return this.findByNumeroCellulare(telefono).isPresent();}
+    public boolean existByMail(String mail) {return this.findByMail(mail).isPresent();}
 }
