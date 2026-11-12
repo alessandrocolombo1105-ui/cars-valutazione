@@ -63,8 +63,6 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
         )).singleResultOptional();
     }
 
-
-
     public boolean existByCodiceFiscale(String codiceFiscale) {return this.findByCodiceFiscale(codiceFiscale).isPresent();}
     public boolean existByNumeroCellulare(String telefono) {return this.findByNumeroCellulare(telefono).isPresent();}
     public boolean existByMail(String mail) {return this.findByMail(mail).isPresent();}
