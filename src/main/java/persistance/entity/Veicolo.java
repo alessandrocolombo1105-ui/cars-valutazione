@@ -38,7 +38,7 @@ public class Veicolo {
     @Column(name = "chilometraggio")
     private Integer chilometraggio;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "proprietario_id", nullable = false)
     private Proprietario proprietario;
 
