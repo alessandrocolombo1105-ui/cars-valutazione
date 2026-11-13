@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-page proprietari-page">
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="brand">
+            <a href="/proprietari">
+                <strong>Officina</strong>
+            </a>
+        </div>
+
+        <input type="text" placeholder="Cerca..." id="Src">
+
+        <p class="menu-title">Menu</p>
+        <a class="menu-link active" href="/proprietari"><span class="icon">P</span>Proprietari</a>
+        <a class="menu-link" href="/veicoli"><span class="icon">V</span>Veicoli</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="breadcrumb muted">
+                <span>Officina</span>
+                <span>/</span>
+                <strong>Proprietari</strong>
+            </div>
+            <div class="top-buttons">
+                <div class="top-button">IT</div>
+            </div>
+        </header>
+
+        <section class="content page-content">
+            <div class="page-header">
+                <h1 class="page-title">Proprietari</h1>
+            </div>
+
+            <div class="card table-card-full">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cognome</th>
+                            <th>Codice Fiscale</th>
+                            <th>Telefono</th>
+                            <th>Email</th>
+                            <th>Indirizzo</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {#for proprietario in proprietari}
+                            <tr>
+                                <td>{proprietario.nome}</td>
+                                <td>{proprietario.cognome}</td>
+                                <td>{proprietario.codiceFiscale}</td>
+                                <td>{proprietario.telefono ?: '-'}</td>
+                                <td>{proprietario.email ?: '-'}</td>
+                                <td>{proprietario.indirizzo ?: '-'}</td>
+                            </tr>
+                        {#else}
+                            <tr>
+                                <td colspan="6">Nessun proprietario registrato</td>
+                            </tr>
+                        {/for}
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+
+            <footer class="app-footer">
+                <p>&copy; 2026 Officina - Tutti i diritti riservati</p>
+            </footer>
+        </section>
+    </main>
+</div>
+
+
+</body>
+</html>
