@@ -72,62 +72,6 @@ public class IngressoService {
         return Risultato.successo();
     }
 
-    @Transactional
-    public Risultato avanzaStato(String targa) {
-        if(targa == null || targa.isBlank()) {
-            return Risultato.falso("Targa non valida");
-        }
-        Optional<Ingresso> ingressoAperto = ingressoRepository.findApertoByTarga(targa.replace(" ", "").toUpperCase());
-        if(ingressoAperto.isEmpty()) {
-            return Risultato.falso("Il veicolo non e in officina");
-        }
-
-        Ingresso ingresso = ingressoAperto.get();
-        LocalDateTime adesso = LocalDateTime.now();
-
-        switch (ingresso.getStato()) {
-            case ARRIVATO -> {
-                ingresso.setStato(StatoLavorazione.ACCETTATO);
-                ingresso.setDataAccettazione(adesso);
-            }
-            case ACCETTATO -> {
-                ingresso.setStato(StatoLavorazione.IN_LAVORAZIONE);
-                ingresso.setDataInizioLavorazione(adesso);
-            }
-            case IN_LAVORAZIONE -> {
-                ingresso.setStato(StatoLavorazione.PRONTO);
-                ingresso.setDataFineLavorazione(adesso);
-            }
-            case PRONTO -> {
-                ingresso.setStato(StatoLavorazione.RITIRATO);
-                ingresso.setDataRitiro(adesso);
-            }
-            case RITIRATO -> {
-                return Risultato.falso("Il veicolo e gia stato ritirato");
-            }
-        }
-
-        return Risultato.successo();
-    }
-
-    @Transactional
-    public Risultato aggiornaNote(String targa, String note) {
-        if(targa == null || targa.isBlank()) {
-            return Risultato.falso("Targa non valida");
-        }
-        Optional<Ingresso> ingressoAperto = ingressoRepository.findApertoByTarga(targa.replace(" ", "").toUpperCase());
-        if(ingressoAperto.isEmpty()) {
-            return Risultato.falso("Il veicolo non e in officina");
-        }
-        if(note != null && note.length() > 1000) {
-            return Risultato.falso("Note troppo lunghe");
-        }
-
-        ingressoAperto.get().setNote(note);
-
-        return Risultato.successo();
-    }
-
     public List<Ingresso> findAll() {return ingressoRepository.listAll();}
 
     public Ingresso findIngressoApertoByTarga(String targa) {
@@ -143,5 +87,31 @@ public class IngressoService {
     public List<Ingresso> findPresentiOggi() {return ingressoRepository.findPresentiOggi();}
 
     public List<Ingresso> findIngressiByStato(StatoLavorazione stato) {return ingressoRepository.findByStato(stato);}
+
+    @Transactional
+    public Risultato update(Long id, StatoLavorazione stato, String descrizioneProblema, String note) {
+        Ingresso ingresso = ingressoRepository.findById(id);
+        if (ingresso == null) {
+            return Risultato.falso("Ingresso non trovato con id:" + id);
+        }
+
+        //se lo stato cambia, si salva anche la data di quel passaggio
+        if (stato != null && stato != ingresso.getStato()) {
+            LocalDateTime adesso = LocalDateTime.now();
+            switch (stato) {
+                case ACCETTATO -> ingresso.setDataAccettazione(adesso);
+                case IN_LAVORAZIONE -> ingresso.setDataInizioLavorazione(adesso);
+                case PRONTO -> ingresso.setDataFineLavorazione(adesso);
+                case RITIRATO -> ingresso.setDataRitiro(adesso);
+                default -> { }
+            }
+            ingresso.setStato(stato);
+        }
+
+        ingresso.setDescrizioneProblema(descrizioneProblema);
+        ingresso.setNote(note);
+
+        return Risultato.successo();
+    }
 
 }

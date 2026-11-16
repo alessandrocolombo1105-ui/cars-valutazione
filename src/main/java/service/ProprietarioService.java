@@ -1,6 +1,7 @@
 package service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 import persistance.entity.Proprietario;
 import persistance.repository.ProprietarioRepository;
 import web.model.Risultato;
@@ -68,6 +69,23 @@ public class ProprietarioService {
 
     public Proprietario findProprietarioByCodiceFiscale(String codiceFiscale) {
         return proprietarioRepository.getByCodiceFiscale(codiceFiscale);
+    }
+
+    @Transactional
+    public Risultato update(Long id, String nome, String cognome, String codiceFiscale, String telefono, String email, String indirizzo) {
+        Proprietario proprietario = proprietarioRepository.findById(id);
+        if (proprietario == null) {
+            return Risultato.falso("Proprietario non trovato con id:" + id);
+        }
+
+        proprietario.setNome(nome);
+        proprietario.setCognome(cognome);
+        proprietario.setCodiceFiscale(codiceFiscale);
+        proprietario.setTelefono(telefono);
+        proprietario.setEmail(email);
+        proprietario.setIndirizzo(indirizzo);
+
+        return Risultato.successo();
     }
 
 }

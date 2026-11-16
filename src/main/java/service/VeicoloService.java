@@ -121,4 +121,22 @@ public class VeicoloService {
         return veicoloRepository.findByMarcaAndModello(marca, modello);
     }
 
+    @Transactional
+    public Risultato update(Long id, String targa, String marca, String modello, Integer annoImmatricolazione, String alimentazione, String numeroTelaio, Integer chilometraggio) {
+        Veicolo veicolo = veicoloRepository.findById(id);
+        if (veicolo == null) {
+            return Risultato.falso("Veicolo non trovato con id:" + id);
+        }
+
+        veicolo.setTarga(targa);
+        veicolo.setMarca(marca);
+        veicolo.setModello(modello);
+        veicolo.setAnnoImmatricolazione(annoImmatricolazione);
+        veicolo.setAlimentazione(alimentazione);
+        veicolo.setNumeroTelaio(numeroTelaio);
+        veicolo.setChilometraggio(chilometraggio);
+
+        return Risultato.successo();
+    }
+
 }
