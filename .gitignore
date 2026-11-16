@@ -43,4 +43,5 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
-
+# CSS
+src/main/resources/META-INF/resources/css/style.css
