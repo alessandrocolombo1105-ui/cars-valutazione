@@ -204,6 +204,22 @@ a {
    8. SCHERMI PICCOLI
    deve restare sempre l'ultima sezione del file
    ===================================================================== */
+/* =====================================================================
+   8. PULSANTE MODIFICA
+   ===================================================================== */
+.pulsante-modifica {
+    padding: 6px 12px;
+    border: 1px solid var(--bordo);
+    border-radius: var(--raggio);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pulsante-modifica:hover {
+    border-color: var(--colore-primario);
+    color: var(--colore-primario);
+}
 @media (max-width: 768px) {
     .intestazione,
     .contenuto {

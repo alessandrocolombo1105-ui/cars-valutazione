@@ -113,5 +113,8 @@ public class IngressoService {
 
         return Risultato.successo();
     }
+    public Ingresso getById(Long id) {
+        return ingressoRepository.findById(id);
+    }
 
 }
