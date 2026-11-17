@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="intestazione">
+    <h1><a href="/">Officina</a></h1>
+    <nav class="menu">
+        <a href="/ingressi/nuovo">Nuovo ingresso</a>
+        <a href="/proprietari">Proprietari</a>
+    </nav>
+</header>
+
+<main class="contenuto">
+    <h2>Veicoli in officina</h2>
+
+    <form class="filtro" method="get" action="/">
+        <label for="stato">Stato di lavorazione:</label>
+        <select name="stato" id="stato">
+            <option value="" {#if stato == ''}selected{/if}>Tutti</option>
+            <option value="ARRIVATO" {#if stato == 'ARRIVATO'}selected{/if}>Arrivato</option>
+            <option value="ACCETTATO" {#if stato == 'ACCETTATO'}selected{/if}>Accettato</option>
+            <option value="IN_LAVORAZIONE" {#if stato == 'IN_LAVORAZIONE'}selected{/if}>In lavorazione</option>
+            <option value="PRONTO" {#if stato == 'PRONTO'}selected{/if}>Pronto</option>
+            <option value="RITIRATO" {#if stato == 'RITIRATO'}selected{/if}>Ritirato</option>
+        </select>
+        <button type="submit">Filtra</button>
+    </form>
+
+    {#if errorMessage}
+        <p class="errore">{errorMessage}</p>
+    {/if}
+
+    <table class="tabella">
+        <thead>
+        <tr>
+            <th>Targa</th>
+            <th>Veicolo</th>
+            <th>Proprietario</th>
+            <th>Telefono</th>
+            <th>Problema</th>
+            <th>Entrato il</th>
+            <th>Stato</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {#for ingresso in ingressi}
+            <tr>
+                <td>{ingresso.veicolo.targa}</td>
+                <td>{ingresso.veicolo.marca} {ingresso.veicolo.modello}</td>
+                <td>{ingresso.veicolo.proprietario.nome} {ingresso.veicolo.proprietario.cognome}</td>
+                <td>{ingresso.veicolo.proprietario.telefono ?: '-'}</td>
+                <td>{ingresso.descrizioneProblema ?: '-'}</td>
+                <td>{ingresso.dataIngresso.format('dd/MM/yyyy HH:mm')}</td>
+                <td class="stato stato-{ingresso.stato}">{ingresso.stato}</td>
+                <td><a class="pulsante-modifica" href="/ingressi/{ingresso.id}/modifica">Modifica</a></td>
+            </tr>
+        {#else}
+            <tr>
+                <td colspan="8">Nessun veicolo trovato</td>
+            </tr>
+        {/for}
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>
