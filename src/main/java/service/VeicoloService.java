@@ -139,4 +139,5 @@ public class VeicoloService {
         return Risultato.successo();
     }
 
+    public boolean existVeicolo(String targa) {return veicoloRepository.existByTarga(targa);}
 }

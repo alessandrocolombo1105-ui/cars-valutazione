@@ -16,6 +16,7 @@ public class ProprietarioService {
         this.proprietarioRepository = proprietarioRepository;
     }
 
+    @Transactional
     public Risultato create(
             String nome,
             String cognome,
@@ -30,8 +31,8 @@ public class ProprietarioService {
         if(cognome == null || cognome.isBlank()) {
             return Risultato.falso("Cognome non valido");
         }
-        if(codiceFiscale == null || codiceFiscale.isBlank() || codiceFiscale.length() != 11) {
-            return Risultato.falso("Codice non valido");
+        if(codiceFiscale == null || codiceFiscale.isBlank() || codiceFiscale.length() != 16) {
+            return Risultato.falso("Codice fiscale non valido");
         }
         if(proprietarioRepository.existByCodiceFiscale(codiceFiscale)) {
             return Risultato.falso("Codice fiscale gia in uso");
@@ -88,4 +89,5 @@ public class ProprietarioService {
         return Risultato.successo();
     }
 
+    public boolean existProprietario(String codiceFiscale) {return proprietarioRepository.existByCodiceFiscale(codiceFiscale);}
 }
