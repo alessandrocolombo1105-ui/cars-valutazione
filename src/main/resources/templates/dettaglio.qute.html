@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officina - {veicolo.targa}</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="intestazione">
+    <h1><a href="/">Officina</a></h1>
+    <nav class="menu">
+        <a href="/ingressi/nuovo">Nuovo ingresso</a>
+        <a href="/proprietari">Proprietari</a>
+    </nav>
+</header>
+
+<main class="contenuto">
+    <h2>{veicolo.targa} - {veicolo.marca} {veicolo.modello}</h2>
+
+    <div class="dettaglio">
+        <h3>Veicolo</h3>
+        <p><strong>Anno immatricolazione:</strong> {veicolo.annoImmatricolazione ?: '-'}</p>
+        <p><strong>Alimentazione:</strong> {veicolo.alimentazione ?: '-'}</p>
+        <p><strong>Numero telaio:</strong> {veicolo.numeroTelaio ?: '-'}</p>
+        <p><strong>Chilometraggio:</strong> {veicolo.chilometraggio ?: '-'}</p>
+    </div>
+
+    <div class="dettaglio">
+        <h3>Proprietario</h3>
+        <p><strong>Nome:</strong> {veicolo.proprietario.nome} {veicolo.proprietario.cognome}</p>
+        <p><strong>Codice fiscale:</strong> {veicolo.proprietario.codiceFiscale}</p>
+        <p><strong>Telefono:</strong> {veicolo.proprietario.telefono ?: '-'}</p>
+        <p><strong>Email:</strong> {veicolo.proprietario.email ?: '-'}</p>
+        <p><strong>Indirizzo:</strong> {veicolo.proprietario.indirizzo ?: '-'}</p>
+    </div>
+
+    <h3>Storico ingressi</h3>
+
+    <table class="tabella">
+        <thead>
+        <tr>
+            <th>Entrato il</th>
+            <th>Accettato il</th>
+            <th>Inizio lavori</th>
+            <th>Fine lavori</th>
+            <th>Ritirato il</th>
+            <th>Problema</th>
+            <th>Note</th>
+            <th>Stato</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {#for ingresso in storico}
+            <tr>
+                <td>{ingresso.dataIngresso.format('dd/MM/yyyy HH:mm')}</td>
+                <td>{#if ingresso.dataAccettazione}{ingresso.dataAccettazione.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</td>
+                <td>{#if ingresso.dataInizioLavorazione}{ingresso.dataInizioLavorazione.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</td>
+                <td>{#if ingresso.dataFineLavorazione}{ingresso.dataFineLavorazione.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</td>
+                <td>{#if ingresso.dataRitiro}{ingresso.dataRitiro.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</td>
+                <td>{ingresso.descrizioneProblema ?: '-'}</td>
+                <td>{ingresso.note ?: '-'}</td>
+                <td class="stato stato-{ingresso.stato}">{ingresso.stato}</td>
+            </tr>
+        {#else}
+            <tr>
+                <td colspan="8">Nessun ingresso registrato</td>
+            </tr>
+        {/for}
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>
