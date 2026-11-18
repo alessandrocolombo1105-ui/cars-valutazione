@@ -60,7 +60,10 @@
                 <td>{ingresso.descrizioneProblema ?: '-'}</td>
                 <td>{ingresso.dataIngresso.format('dd/MM/yyyy HH:mm')}</td>
                 <td class="stato stato-{ingresso.stato}">{ingresso.stato}</td>
-                <td><a class="pulsante-modifica" href="/ingressi/{ingresso.id}/modifica">Modifica</a></td>
+                <td>
+                    <a class="pulsante-modifica" href="/veicoli/{ingresso.veicolo.targa}">Visualizza</a>
+                    <a class="pulsante-modifica" href="/ingressi/{ingresso.id}/modifica">Modifica</a>
+                </td>
             </tr>
         {#else}
             <tr>
