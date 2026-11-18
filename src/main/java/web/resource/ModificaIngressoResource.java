@@ -39,7 +39,7 @@ public class ModificaIngressoResource {
         this.proprietarioService = proprietarioService;
     }
 
-    //apre la pagina con il form gia compilato
+
     @GET
     @Produces(MediaType.TEXT_HTML)
     public Response showModificaResource(@PathParam("id") Long id)
@@ -47,7 +47,7 @@ public class ModificaIngressoResource {
         return mostraPagina(id, null);
     }
 
-    //riceve il form e salva le modifiche
+
     @POST
     @Produces(MediaType.TEXT_HTML)
     public Response modificaResource(
@@ -77,7 +77,7 @@ public class ModificaIngressoResource {
         Long idVeicolo = ingresso.getVeicolo().getId();
         Long idProprietario = ingresso.getVeicolo().getProprietario().getId();
 
-        //i numeri arrivano dal form come testo: si convertono qui
+
         Integer anno;
         Integer km;
         try {
@@ -87,7 +87,7 @@ public class ModificaIngressoResource {
             return mostraPagina(id, "Anno o chilometraggio non sono numeri validi");
         }
 
-        //lo stato arriva dalla tendina come testo: si converte nell'enum
+
         StatoLavorazione statoLavorazione;
         try {
             statoLavorazione = StatoLavorazione.valueOf(stato);
@@ -95,7 +95,7 @@ public class ModificaIngressoResource {
             return mostraPagina(id, "Stato di lavorazione non valido");
         }
 
-        //vuoto = null, cosi nel database non finisce una stringa vuota
+
         if (numeroTelaio != null && numeroTelaio.isBlank()) numeroTelaio = null;
 
         try {
@@ -103,7 +103,7 @@ public class ModificaIngressoResource {
             veicoloService.update(idVeicolo, targa, marca, modello, anno, alimentazione, numeroTelaio, km);
             ingressoService.update(id, statoLavorazione, descrizioneProblema, note);
         } catch (Exception e) {
-            //il database rifiuta targa, telaio o codice fiscale gia usati da un altro record
+
             return mostraPagina(id, "Salvataggio non riuscito: targa, telaio o codice fiscale gia usati da un altro record");
         }
 
@@ -122,7 +122,7 @@ public class ModificaIngressoResource {
         ).build();
     }
 
-    //campo vuoto = null, altrimenti il numero scritto
+
     private Integer numero(String valore) {
         if (valore == null || valore.isBlank()) {
             return null;

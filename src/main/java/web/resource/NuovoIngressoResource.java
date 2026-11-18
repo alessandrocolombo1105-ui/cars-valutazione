@@ -37,7 +37,7 @@ public class NuovoIngressoResource {
         this.proprietarioService = proprietarioService;
     }
 
-    //apre la pagina con il form vuoto
+
     @GET
     @Produces(MediaType.TEXT_HTML)
     public Response showNuovoResource()
@@ -45,7 +45,7 @@ public class NuovoIngressoResource {
         return mostraPagina(null);
     }
 
-    //riceve il form e registra l'ingresso
+
     @POST
     @Produces(MediaType.TEXT_HTML)
     public Response nuovoResource(
@@ -72,11 +72,11 @@ public class NuovoIngressoResource {
         if (codiceFiscale == null || codiceFiscale.isBlank()) {
             return mostraPagina("Codice fiscale non valido");
         }
-        //stesso formato usato nei service: senza spazi e maiuscolo
+
         targa = targa.replace(" ", "").toUpperCase();
         codiceFiscale = codiceFiscale.trim().toUpperCase();
 
-        //i numeri arrivano dal form come testo: si convertono qui
+
         Integer anno;
         Integer km;
         try {
@@ -86,7 +86,6 @@ public class NuovoIngressoResource {
             return mostraPagina("Anno o chilometraggio non sono numeri validi");
         }
 
-        //se il proprietario non esiste ancora, si crea
         if (!proprietarioService.existProprietario(codiceFiscale)) {
             Risultato risultatoProprietario = proprietarioService.create(nome, cognome, codiceFiscale, telefono, email, indirizzo);
             if (!risultatoProprietario.isOk()) {
@@ -94,14 +93,13 @@ public class NuovoIngressoResource {
             }
         }
 
-//se il veicolo non esiste ancora, si crea collegato al proprietario
         if (!veicoloService.existVeicolo(targa)) {
             Risultato risultatoVeicolo = veicoloService.create(targa, marca, modello, anno, alimentazione, numeroTelaio, km, codiceFiscale);
             if (!risultatoVeicolo.isOk()) {
                 return mostraPagina(risultatoVeicolo.getMessaggioerrore());
             }
         }
-        //infine si registra l'ingresso in officina (stato ARRIVATO)
+
         Risultato risultatoIngresso = ingressoService.create(targa, descrizioneProblema, note, km);
         if (!risultatoIngresso.isOk()) {
             return mostraPagina(risultatoIngresso.getMessaggioerrore());
@@ -116,7 +114,6 @@ public class NuovoIngressoResource {
         ).build();
     }
 
-    //campo vuoto = null, altrimenti il numero scritto
     private Integer numero(String valore) {
         if (valore == null || valore.isBlank()) {
             return null;
