@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officina - Modifica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="intestazione">
+    <h1><a href="/">Officina</a></h1>
+    <nav class="menu">
+        <a href="/ingressi/nuovo">Nuovo ingresso</a>
+        <a href="/proprietari">Proprietari</a>
+    </nav>
+</header>
+
+<main class="contenuto">
+    <h2>Modifica {ingresso.veicolo.targa}</h2>
+
+    {#if errorMessage}
+        <p class="errore">{errorMessage}</p>
+    {/if}
+
+    <form class="modulo" method="post" action="/ingressi/{ingresso.id}/modifica">
+
+        <h3>Veicolo</h3>
+
+        <label for="targa">Targa</label>
+        <input type="text" id="targa" name="targa" value="{ingresso.veicolo.targa}" required maxlength="10">
+
+        <label for="marca">Marca</label>
+        <input type="text" id="marca" name="marca" value="{ingresso.veicolo.marca}" required>
+
+        <label for="modello">Modello</label>
+        <input type="text" id="modello" name="modello" value="{ingresso.veicolo.modello}" required>
+
+        <label for="annoImmatricolazione">Anno immatricolazione</label>
+        <input type="number" id="annoImmatricolazione" name="annoImmatricolazione" value="{ingresso.veicolo.annoImmatricolazione ?: ''}">
+
+        <label for="alimentazione">Alimentazione</label>
+        <input type="text" id="alimentazione" name="alimentazione" value="{ingresso.veicolo.alimentazione ?: ''}">
+
+        <label for="numeroTelaio">Numero telaio</label>
+        <input type="text" id="numeroTelaio" name="numeroTelaio" value="{ingresso.veicolo.numeroTelaio ?: ''}" maxlength="17">
+
+        <label for="chilometraggio">Chilometraggio</label>
+        <input type="number" id="chilometraggio" name="chilometraggio" value="{ingresso.veicolo.chilometraggio ?: ''}" min="0">
+
+        <h3>Proprietario</h3>
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" value="{ingresso.veicolo.proprietario.nome}" required>
+
+        <label for="cognome">Cognome</label>
+        <input type="text" id="cognome" name="cognome" value="{ingresso.veicolo.proprietario.cognome}" required>
+
+        <label for="codiceFiscale">Codice fiscale</label>
+        <input type="text" id="codiceFiscale" name="codiceFiscale" value="{ingresso.veicolo.proprietario.codiceFiscale}" required minlength="16" maxlength="16">
+
+        <label for="telefono">Telefono</label>
+        <input type="text" id="telefono" name="telefono" value="{ingresso.veicolo.proprietario.telefono ?: ''}">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{ingresso.veicolo.proprietario.email ?: ''}">
+
+        <label for="indirizzo">Indirizzo</label>
+        <input type="text" id="indirizzo" name="indirizzo" value="{ingresso.veicolo.proprietario.indirizzo ?: ''}">
+
+        <h3>Lavorazione</h3>
+
+        <label for="stato">Stato</label>
+        <select id="stato" name="stato">
+            {#for s in stati}
+                <option value="{s}" {#if s == ingresso.stato}selected{/if}>{s}</option>
+            {/for}
+        </select>
+
+        <label for="descrizioneProblema">Problema</label>
+        <textarea id="descrizioneProblema" name="descrizioneProblema" required maxlength="1000">{ingresso.descrizioneProblema ?: ''}</textarea>
+
+        <label for="note">Note</label>
+        <textarea id="note" name="note" maxlength="1000">{ingresso.note ?: ''}</textarea>
+
+        <button type="submit">Salva</button>
+        <a href="/">Annulla</a>
+    </form>
+</main>
+
+</body>
+</html>
