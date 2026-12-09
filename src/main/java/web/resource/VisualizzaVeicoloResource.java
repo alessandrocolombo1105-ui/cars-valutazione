@@ -38,8 +38,7 @@ public class VisualizzaVeicoloResource {
     @GET
     @Produces(MediaType.TEXT_HTML)
     public Response showDettaglioResource(@PathParam("targa") String targa)
-    {
-        if (!veicoloService.existVeicolo(targa)) {
+    {if (!veicoloService.existVeicolo(targa)) {
             return Response.seeOther(URI.create("/")).build();
         }
 
